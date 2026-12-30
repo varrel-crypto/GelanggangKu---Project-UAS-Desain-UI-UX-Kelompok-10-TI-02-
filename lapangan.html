@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detail Lapangan - GelanggangKu</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="bg-white text-slate-800">
+    <header>
+      <nav class="flex flex-wrap gap-4 justify-between items-center p-4 bg-emerald-900 text-white">
+        <b class="text-xl"><a href="index.html">GelanggangKu</a></b>
+        <a href="index.html#pilih-lapangan" class="text-lime-300 font-semibold"
+          >Kembali ke pilih lapangan</a
+        >
+      </nav>
+    </header>
+    <main class="max-w-5xl mx-auto px-4">
+      <section class="my-12">
+        <h1 id="judulLapangan" class="text-5xl mb-2"></h1>
+        <p id="hargaLapangan" class="text-xl font-semibold mb-6"></p>
+        <img
+          id="fotoLapangan"
+          src="img/futsal.webp"
+          alt="Foto lapangan"
+          class="w-full max-h-96 object-cover rounded-lg mb-8"
+        />
+        <div class="max-w-md mx-auto text-left">
+          <h2 class="text-3xl mt-10 mb-4 text-center">Booking dan pembayaran</h2>
+          <form id="form" action="#" method="post" class="space-y-4" novalidate>
+            <fieldset class="kelompok">
+              <legend>Data pemesan</legend>
+              <label for="nama">Nama</label
+              ><input id="nama" name="nama" type="text" class="isian" maxlength="50" required />
+              <label for="telepon">No. HP</label
+              ><input
+                id="telepon"
+                name="telepon"
+                type="tel"
+                class="isian"
+                maxlength="15"
+                required
+              />
+            </fieldset>
+            <fieldset class="kelompok">
+              <legend>Jadwal</legend>
+              <input id="lapangan" name="lapangan" type="hidden" />
+              <label for="tanggal">Tanggal</label
+              ><input id="tanggal" name="tanggal" type="date" class="isian" required />
+              <label for="jam">Jam mulai (8-22)</label
+              ><input id="jam" name="jam" type="number" min="8" max="22" class="isian" required />
+              <label for="durasi">Durasi (1-3 jam)</label
+              ><input
+                id="durasi"
+                name="durasi"
+                type="number"
+                min="1"
+                max="3"
+                value="1"
+                class="isian"
+                required
+              />
+            </fieldset>
+            <fieldset class="kelompok">
+              <legend>Pembayaran</legend>
+              <label for="metodePembayaran">Metode pembayaran</label>
+              <select id="metodePembayaran" name="metodePembayaran" class="isian" required>
+                <option value="">Pilih metode pembayaran</option>
+                <option value="qris">QRIS</option>
+                <option value="rekening">Transfer rekening</option>
+              </select>
+              <label for="rencanaPembayaran">Jumlah pembayaran</label>
+              <select id="rencanaPembayaran" name="rencanaPembayaran" class="isian" required>
+                <option value="">Pilih jumlah pembayaran</option>
+                <option value="lunas">Lunas</option>
+                <option value="dp">DP 30%</option>
+              </select>
+              <div class="ringkasan-pembayaran">
+                <p>Total biaya: <strong id="totalPembayaran">Rp0</strong></p>
+                <p>Bayar sekarang: <strong id="jumlahPembayaran">Pilih Lunas atau DP</strong></p>
+                <p>Sisa pembayaran: <strong id="sisaPembayaran">-</strong></p>
+              </div>
+              <div id="detailPembayaran" aria-live="polite">
+                Pilih metode pembayaran untuk melihat template.
+              </div>
+              <p
+                class="rounded border border-amber-300 bg-amber-50 p-3 font-semibold text-amber-800"
+              >
+                Bayar terlebih dahulu sebelum menekan tombol "Kirim reservasi".
+              </p>
+            </fieldset>
+            <button
+              type="submit"
+              class="w-full bg-emerald-700 text-white font-semibold py-3 rounded"
+            >
+              Kirim reservasi
+            </button>
+            <button type="reset" class="w-full border border-slate-400 py-2 rounded">Reset</button>
+            <p id="pesan" role="status" class="font-semibold"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="bg-emerald-900 text-white text-center p-4">
+      Kelompok 10 - STT Terpadu Nurul Fikri
+    </footer>
+    <script src="js/data.js"></script>
+    <script src="js/lapangan.js"></script>
+  </body>
+</html>
