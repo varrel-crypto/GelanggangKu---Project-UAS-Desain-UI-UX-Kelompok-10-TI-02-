@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GelanggangKu - Reservasi Lapangan Olahraga</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="bg-white text-slate-800">
+    <header>
+      <nav class="flex flex-wrap gap-4 justify-between items-center p-4 bg-emerald-900 text-white">
+        <b class="text-xl">GelanggangKu</b>
+        <div class="flex gap-4">
+          <a href="#promo">Promo</a><a href="#pilih-lapangan">Lapangan</a
+          ><a href="riwayat.html">Riwayat</a>
+          <a id="akun" href="login.html" class="text-lime-300 font-semibold">Login</a>
+          <a id="navKeluar" href="index.html" class="hidden text-lime-300">Keluar</a>
+        </div>
+      </nav>
+      <div class="bg-emerald-800 text-white p-4">
+        <div class="border-4 border-white/80 text-center py-20 px-4">
+          <h1 class="text-5xl md:text-7xl">Pesan lapangan, langsung main</h1>
+          <p class="my-4 text-lg">Futsal, badminton, dan basket. Pilih jam kosong tanpa antre.</p>
+          <a
+            href="#pilih-lapangan"
+            class="inline-block bg-lime-300 text-emerald-950 font-semibold px-6 py-3 rounded"
+            >Booking sekarang</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4">
+      <section class="my-10">
+        <video controls muted loop autoplay playsinline class="w-full rounded-lg">
+          <source src="video/iklan.mp4" type="video/mp4" />
+          Browser Anda tidak mendukung tag video.
+        </video>
+      </section>
+
+      <section class="my-10 relative">
+        <img
+          id="slide"
+          src="img/promo-futsal.jpeg"
+          alt="Promo hemat 20 persen"
+          width="720"
+          height="960"
+          class="w-full h-96 object-contain bg-slate-900 rounded-lg"
+        />
+        <button
+          id="btnSebelum"
+          type="button"
+          aria-label="Sebelumnya"
+          class="absolute left-2 top-1/2 bg-black/60 text-white px-4 py-2 rounded"
+        >
+          &lt;
+        </button>
+        <button
+          id="btnBerikut"
+          type="button"
+          aria-label="Berikutnya"
+          class="absolute right-2 top-1/2 bg-black/60 text-white px-4 py-2 rounded"
+        >
+          &gt;
+        </button>
+      </section>
+
+      <section id="promo" class="my-12">
+        <h2 class="text-4xl mb-4">Promo bulan ini</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <article>
+            <img src="img/promo-futsal.jpeg" alt="Futsal pagi hemat 20 persen" class="rounded" />
+            <h3 class="text-2xl mt-2">Futsal pagi hemat 20%</h3>
+            <p>Senin sampai Jumat, jam 08.00–12.00.</p>
+          </article>
+          <article>
+            <img src="img/promo-badminton.jpeg" alt="Promo badminton" class="rounded" />
+            <h3 class="text-2xl mt-2">Badminton 3 jam, bayar 2</h3>
+            <p>Berlaku setiap Selasa.</p>
+          </article>
+          <article>
+            <img src="img/promo-pelajar.jpeg" alt="Diskon pelajar 15 persen" class="rounded" />
+            <h3 class="text-2xl mt-2">Diskon pelajar 15%</h3>
+            <p>Tunjukkan kartu pelajar saat datang.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Daftar lapangan: klik gambar untuk membuka jadwal dan pembayaran -->
+      <section id="pilih-lapangan" class="my-12">
+        <h2 class="text-4xl mb-2">Pilih lapangan</h2>
+        <p class="mb-4 text-sm">
+          Klik gambar lapangan untuk melihat jadwal dan melakukan pembayaran.
+        </p>
+        <div id="daftarLapangan" class="grid sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+      </section>
+    </main>
+    <footer class="bg-emerald-900 text-white text-center p-4">
+      Kelompok 10 · STT Terpadu Nurul Fikri
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/index.js"></script>
+  </body>
+</html>
